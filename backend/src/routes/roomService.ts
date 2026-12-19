@@ -1,6 +1,6 @@
 import { Router, Response } from "express";
 import RoomServiceOrder from "../models/RoomServiceOrder";
-import { authenticate, AuthRequest } from "../middleware/auth";
+import { authenticate, requireRole, AuthRequest } from "../middleware/auth";
 
 const router = Router();
 
@@ -38,6 +38,19 @@ router.post("/", authenticate, async (req: AuthRequest, res: Response) => {
     return res.status(201).json(savedOrder);
   } catch (error) {
     return res.status(500).json({ message: "Server error creating room service order", error });
+  }
+});
+
+// @route   GET /api/room-service
+// @desc    Get all room service orders (Admin/Staff only)
+router.get("/", authenticate, requireRole(["admin", "staff"]), async (_req: AuthRequest, res: Response) => {
+  try {
+    const orders = await RoomServiceOrder.find()
+      .populate("user", "name email")
+      .sort({ createdAt: -1 });
+    return res.json(orders);
+  } catch (error) {
+    return res.status(500).json({ message: "Server error fetching all orders", error });
   }
 });
 

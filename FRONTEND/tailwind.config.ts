@@ -55,9 +55,16 @@ export default {
 				hotel: {
 					luxury: 'hsl(var(--hotel-luxury))',
 					gold: 'hsl(var(--hotel-gold))',
+					'gold-deep': 'hsl(var(--hotel-gold-deep))',
 					warm: 'hsl(var(--hotel-warm))',
-					cool: 'hsl(var(--hotel-cool))'
+					cool: 'hsl(var(--hotel-cool))',
+					ink: 'hsl(var(--hotel-ink))',
+					ivory: 'hsl(var(--hotel-ivory))'
 				},
+				ink: '#171717',
+				champagne: '#C5A46D',
+				ivory: '#F8F6F1',
+				sand: '#EFEAE0',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',

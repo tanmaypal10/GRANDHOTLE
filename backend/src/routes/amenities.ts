@@ -1,6 +1,6 @@
 import { Router, Response } from "express";
 import AmenityBooking from "../models/AmenityBooking";
-import { authenticate, AuthRequest } from "../middleware/auth";
+import { authenticate, requireRole, AuthRequest } from "../middleware/auth";
 
 const router = Router();
 
@@ -27,6 +27,19 @@ router.post("/book", authenticate, async (req: AuthRequest, res: Response) => {
     return res.status(201).json(savedBooking);
   } catch (error) {
     return res.status(500).json({ message: "Server error booking amenity", error });
+  }
+});
+
+// @route   GET /api/amenities
+// @desc    Get all amenity bookings (Admin/Staff only)
+router.get("/", authenticate, requireRole(["admin", "staff"]), async (_req: AuthRequest, res: Response) => {
+  try {
+    const bookings = await AmenityBooking.find()
+      .populate("user", "name email")
+      .sort({ createdAt: -1 });
+    return res.json(bookings);
+  } catch (error) {
+    return res.status(500).json({ message: "Server error fetching all amenity bookings", error });
   }
 });
 

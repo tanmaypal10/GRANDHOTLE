@@ -1,89 +1,106 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Hotel, Menu, X, Moon, Sun } from "lucide-react";
+import { Hotel, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Rooms", href: "/#rooms" },
-  { label: "Services", href: "/#services" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Rooms", href: "/rooms" },
+  { label: "Dining", href: "/dining" },
+  { label: "Amenities", href: "/amenities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Offers", href: "/offers" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(true);
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const onDarkHero = pathname === "/" && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("light", !dark);
-  }, [dark]);
-
-  const handleNav = (href: string) => {
-    setOpen(false);
-    if (href.startsWith("/#")) {
-      if (pathname !== "/") navigate("/");
-      setTimeout(() => {
-        document.getElementById(href.slice(2))?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    } else navigate(href);
-  };
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -70, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-500",
-        scrolled ? "backdrop-blur-2xl bg-background/70 border-b border-white/10 py-2" : "bg-transparent py-4"
+        scrolled
+          ? "bg-ivory/90 backdrop-blur-xl border-b border-black/5 py-3"
+          : "bg-transparent py-5"
       )}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <button onClick={() => handleNav("/")} className="flex items-center gap-2 group">
-          <div className="relative">
-            <Hotel className="h-7 w-7 text-[hsl(var(--hotel-gold))] transition-transform group-hover:rotate-12" />
-            <div className="absolute inset-0 blur-lg bg-[hsl(var(--hotel-gold))] opacity-30" />
-          </div>
-          <span className="text-xl font-display font-bold gold-text tracking-wide">GRANDHOTLE</span>
-        </button>
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <Hotel className={cn("h-6 w-6 transition-colors", onDarkHero ? "text-champagne" : "text-ink")} />
+          <span className={cn(
+            "text-lg font-display font-semibold tracking-[0.18em] transition-colors",
+            onDarkHero ? "text-ivory" : "text-ink"
+          )}>
+            GRAND<span className="text-champagne">HOTEL</span>
+          </span>
+        </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
-          {links.map((l) => (
-            <button
-              key={l.label}
-              onClick={() => handleNav(l.href)}
-              className="relative px-4 py-2 text-sm font-medium text-foreground/80 hover:text-[hsl(var(--hotel-gold))] transition-colors group"
-            >
-              {l.label}
-              <span className="absolute left-4 right-4 bottom-1 h-px bg-[hsl(var(--hotel-gold))] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </button>
-          ))}
+        <nav className="hidden xl:flex items-center gap-0.5">
+          {links.map((l) => {
+            const active = pathname === l.href;
+            return (
+              <Link
+                key={l.label}
+                to={l.href}
+                className={cn(
+                  "relative px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors group",
+                  onDarkHero ? "text-ivory/85 hover:text-ivory" : "text-ink/70 hover:text-ink",
+                  active && (onDarkHero ? "text-ivory" : "text-ink")
+                )}
+              >
+                {l.label}
+                <span className={cn(
+                  "absolute left-3.5 right-3.5 bottom-1 h-px bg-champagne scale-x-0 group-hover:scale-x-100 transition-transform origin-left",
+                  active && "scale-x-100"
+                )} />
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => setDark(!dark)} aria-label="Toggle theme">
-            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          <Button
+            variant={onDarkHero ? "glass" : "elegant"}
+            size="sm"
+            className="hidden sm:inline-flex"
+            onClick={() => navigate("/auth")}
+          >
+            Sign In
           </Button>
-          <Button variant="elegant" size="sm" className="hidden sm:inline-flex" onClick={() => navigate("/auth")}>
-            Login
+          <Button
+            variant="luxury"
+            size="sm"
+            className="hidden sm:inline-flex"
+            onClick={() => navigate("/rooms")}
+          >
+            Reserve
           </Button>
-          <Button variant="luxury" size="sm" className="hidden sm:inline-flex" onClick={() => navigate("/auth")}>
-            Book Now
-          </Button>
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn("lg:hidden", onDarkHero && "text-ivory hover:bg-white/10 hover:text-ivory")}
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+          >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
@@ -95,21 +112,22 @@ export const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden overflow-hidden backdrop-blur-2xl bg-background/95 border-t border-white/10"
+            transition={{ duration: 0.35, ease: "easeInOut" }}
+            className="lg:hidden overflow-hidden bg-ivory/97 backdrop-blur-xl border-t border-black/5"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
+            <div className="container mx-auto px-4 py-4 flex flex-col">
               {links.map((l) => (
-                <button
+                <Link
                   key={l.label}
-                  onClick={() => handleNav(l.href)}
-                  className="text-left px-4 py-3 rounded-lg hover:bg-white/5 hover:text-[hsl(var(--hotel-gold))] transition-colors"
+                  to={l.href}
+                  className="px-4 py-3.5 text-sm font-medium text-ink/80 hover:text-ink border-b border-black/5 last:border-0"
                 >
                   {l.label}
-                </button>
+                </Link>
               ))}
-              <div className="flex gap-2 pt-2">
-                <Button variant="elegant" className="flex-1" onClick={() => { setOpen(false); navigate("/auth"); }}>Login</Button>
-                <Button variant="luxury" className="flex-1" onClick={() => { setOpen(false); navigate("/auth"); }}>Book Now</Button>
+              <div className="flex gap-3 pt-4">
+                <Button variant="elegant" className="flex-1" onClick={() => navigate("/auth")}>Sign In</Button>
+                <Button variant="luxury" className="flex-1" onClick={() => navigate("/rooms")}>Reserve</Button>
               </div>
             </div>
           </motion.div>

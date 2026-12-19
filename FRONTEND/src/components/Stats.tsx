@@ -1,6 +1,7 @@
 import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { api } from "@/lib/api";
+import { useState } from "react";
 
 const Counter = ({ to, suffix }: { to: number; suffix: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
@@ -10,7 +11,7 @@ const Counter = ({ to, suffix }: { to: number; suffix: string }) => {
 
   useEffect(() => {
     if (inView) {
-      const c = animate(count, to, { duration: 2.5, ease: "easeOut" });
+      const c = animate(count, to, { duration: 2.2, ease: "easeOut" });
       return c.stop;
     }
   }, [inView, to, count]);
@@ -24,42 +25,38 @@ export const Stats = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const data = await api.getStats();
-        setStats(data);
-      } catch (err) {
-        console.error("Error loading stats:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchStats();
+    api.getStats()
+      .then(setStats)
+      .catch((err) => console.error("Error loading stats:", err))
+      .finally(() => setLoading(false));
   }, []);
 
-  if (loading) {
-    return <div className="py-12 text-center text-muted-foreground font-light">Loading statistics...</div>;
-  }
+  if (loading || stats.length === 0) return null;
 
   return (
-    <section className="py-24 relative overflow-hidden border-y border-white/10">
-      <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hotel-navy))] to-[hsl(var(--hotel-luxury))]" />
-      <div className="absolute inset-0" style={{ background: "var(--gradient-glow)" }} />
+    <section className="py-20 md:py-24 bg-ink text-ivory relative overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage: "radial-gradient(circle at 1px 1px, #C5A46D 1px, transparent 0)",
+          backgroundSize: "32px 32px",
+        }}
+      />
       <div className="container mx-auto px-4 relative">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
           {stats.map((s, i) => (
             <motion.div
               key={s._id || s.label}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: i * 0.1, duration: 0.7 }}
               className="text-center"
             >
-              <div className="text-4xl md:text-6xl font-display font-bold gold-text mb-2">
+              <div className="text-4xl md:text-6xl font-display font-medium text-champagne mb-3">
                 <Counter to={s.number} suffix={s.suffix} />
               </div>
-              <div className="text-sm uppercase tracking-[0.2em] text-foreground/70">{s.label}</div>
+              <div className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-ivory/60">{s.label}</div>
             </motion.div>
           ))}
         </div>

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export const getToken = () => localStorage.getItem("grandhotel_token");
 export const setToken = (token: string) => localStorage.setItem("grandhotel_token", token);
@@ -58,6 +58,10 @@ export const api = {
     return request(`/rooms${availableOnly ? "?available=true" : ""}`);
   },
 
+  async getRoom(id: string) {
+    return request(`/rooms/${id}`);
+  },
+
   // Bookings
   async createBooking(data: { roomId: string; checkIn: string; checkOut: string; guests: number; roomsCount?: number }) {
     return request("/bookings", {
@@ -68,6 +72,30 @@ export const api = {
 
   async getMyBookings() {
     return request("/bookings/my");
+  },
+
+  // Staff/Admin
+  async getAllBookings() {
+    return request("/bookings");
+  },
+
+  async updateBookingStatus(id: string, status: "pending" | "approved" | "cancelled") {
+    return request(`/bookings/${id}`, {
+      method: "PUT",
+      body: JSON.stringify({ status }),
+    });
+  },
+
+  async getAllRoomServiceOrders() {
+    return request("/room-service");
+  },
+
+  async getAllAmenityBookings() {
+    return request("/amenities");
+  },
+
+  async getAllMessages() {
+    return request("/messages/all");
   },
 
   // Gallery

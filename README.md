@@ -1,73 +1,128 @@
-# 🏨 Grand Hotel - Premium Management System
+# 🏨 Grand Hotel — Premium Management System
 
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-success?logo=vercel)](https://grandhotle-pjah.vercel.app)
+A full-stack hotel management platform with a public guest website, a guest
+portal, a staff dashboard, and an admin panel — powered by a REST API backed
+by MongoDB.
+
 [![React](https://img.shields.io/badge/React-18.3-blue?logo=react)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-4.21-000000?logo=express)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb)](https://www.mongodb.com/)
 
-A sophisticated, modern web application designed for high-end hotel management and guest experiences. Built with a focus on premium aesthetics, seamless performance, and responsive design.
+## 🗂️ Repository Layout
+
+| Directory      | Description                                                        | Dev port |
+| -------------- | ------------------------------------------------------------------ | -------- |
+| `FRONTEND/`    | Public hotel website + guest portal + staff dashboard (React/Vite) | `8080`   |
+| `adminpanal/`  | Admin dashboard for managing rooms, bookings, gallery, stats       | `5173`   |
+| `backend/`     | Express + MongoDB REST API                                         | `5000`   |
 
 ## ✨ Key Features
 
-- **💎 Premium UI/UX**: Clean, elegant design using Radix UI and Tailwind CSS.
-- **🚀 Ultra-Fast Performance**: Built on Vite for lightning-fast development and optimized production builds.
-- **📱 Fully Responsive**: Optimized for desktop, tablet, and mobile devices.
-- **🔐 Secure Authentication**: Integrated with Supabase for robust user management.
-- **🖼️ Dynamic Hero Section**: Beautiful animations powered by Framer Motion.
-- **📊 Real-time Data**: Syncs with Supabase for up-to-the-minute management.
+- **💎 Premium UI/UX**: Elegant design using Radix UI, shadcn/ui, Tailwind CSS, and Framer Motion.
+- **🚀 Ultra-Fast Performance**: Vite-powered builds with optimized production bundles.
+- **📱 Fully Responsive**: Optimized for desktop, tablet, and mobile.
+- **🔐 Role-Based Access**: JWT authentication with `guest`, `staff`, and `admin` roles.
+- **🏨 Guest Portal**: Room booking management, room service ordering, amenity
+  bookings, concierge chat, local guide, and a consolidated billing invoice.
+- **�️ Room Service**: Guests order from a gourmet menu; orders are tracked
+  (`pending` / `delivered`) and rolled into billing.
+- **💆 Amenities**: Book spa treatments, cabanas, tennis courts, and fitness sessions.
+- **� Concierge Chat**: Persistent messaging with automated concierge replies.
+- **🧾 Billing**: Aggregated invoice across stays, room service, and amenities
+  with 10% service tax.
+- **📊 Admin Panel**: Manage rooms, bookings, gallery, testimonials, and stats.
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18, TypeScript, Vite
-- **Styling**: Tailwind CSS, Shadcn/UI, Lucide React
-- **Animations**: Framer Motion, Swiper
-- **Backend/Auth**: Supabase
-- **Deployment**: Vercel
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, Framer Motion, Swiper
+- **Admin Panel**: React 19, TypeScript, Vite, Tailwind CSS
+- **Backend**: Node.js, Express, TypeScript, Mongoose, JWT, bcryptjs
+- **Database**: MongoDB (Atlas or local)
+- **Deployment**: Vercel (frontend static build)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- npm or bun
+- Node.js v18+
+- npm (or bun)
+- A MongoDB database (Atlas connection string or local `mongod`)
 
-### Installation
+### 1. Backend
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/tanmaypal10/GRANDHOTLE.git
-    cd GRANDHOTLE
-    ```
+```bash
+cd backend
+npm install
+cp .env.example .env   # or create .env manually
+npm run dev            # ts-node-dev on http://localhost:5000
+```
 
-2.  **Install dependencies**:
-    ```bash
-    cd FRONTEND
-    npm install
-    ```
+`backend/.env`:
 
-3.  **Set up Environment Variables**:
-    Create a `.env` file in the `FRONTEND` directory and add your Supabase credentials:
-    ```env
-    VITE_SUPABASE_URL=your_supabase_url
-    VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-    ```
+```env
+PORT=5000
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?appName=Cluster0
+JWT_SECRET=your-secret-key
+```
 
-4.  **Run the development server**:
-    ```bash
-    npm run dev
-    ```
+Seed the database with demo data:
+
+```bash
+npm run seed
+```
+
+### 2. Frontend (guest site + portals)
+
+```bash
+cd FRONTEND
+npm install
+npm run dev            # http://localhost:8080
+```
+
+The API base URL is hardcoded to `http://localhost:5000/api` in
+`FRONTEND/src/lib/api.ts`.
+
+### 3. Admin Panel
+
+```bash
+cd adminpanal
+npm install
+npm run dev            # http://localhost:5173
+```
+
+## 🔌 API Overview
+
+All endpoints are prefixed with `/api`.
+
+| Resource         | Endpoints                                                        | Auth            |
+| ---------------- | ---------------------------------------------------------------- | --------------- |
+| Auth             | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`        | mixed           |
+| Rooms            | `GET /rooms`, `GET /rooms/:id`, `POST/PUT/DELETE /rooms/:id`     | admin/staff     |
+| Bookings         | `POST /bookings`, `GET /bookings/my`, `GET /bookings`            | mixed           |
+| Room service     | `POST /room-service`, `GET /room-service/my`                     | guest           |
+| Amenities        | `POST /amenities/book`, `GET /amenities/my`                      | guest           |
+| Messages         | `GET /messages`, `POST /messages`                                | guest           |
+| Billing          | `GET /billing/my`                                                | guest           |
+| Testimonials     | `GET /testimonials`, `POST/DELETE`                               | mixed           |
+| Gallery          | `GET /gallery`, `POST/DELETE`                                    | mixed           |
+| Stats            | `GET /stats`, `PUT /stats/:id`                                   | mixed           |
 
 ## 📦 Deployment
 
-The project is configured for seamless deployment on **Vercel**. 
+The frontend is configured for **Vercel** via `vercel.json` (static build from
+`FRONTEND/`, output `dist/`). See the live deployment:
+<https://grandhotle-pjah.vercel.app>
 
-- **Frontend Root**: `FRONTEND`
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
+For production, host the backend separately (e.g., Render, Railway) and update
+the `API_URL` constants in `FRONTEND/src/lib/api.ts` and
+`adminpanal/src/lib/api.ts`, and restrict the CORS `origin` in
+`backend/src/index.ts`.
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+MIT License.
 
 ---
 

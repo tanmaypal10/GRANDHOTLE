@@ -2,7 +2,7 @@ import { Router, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User";
-import { authenticate, AuthRequest } from "../middleware/auth";
+import { authenticate, requireRole, AuthRequest } from "../middleware/auth";
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || "supersecretjwtkeyforgrandhotel";
@@ -113,6 +113,17 @@ router.get("/me", authenticate, async (req: AuthRequest, res: Response) => {
     return res.json(user);
   } catch (error) {
     return res.status(500).json({ message: "Server error fetching profile", error });
+  }
+});
+
+// @route   GET /api/auth/users
+// @desc    List all users (Admin/Staff only)
+router.get("/users", authenticate, requireRole(["admin", "staff"]), async (_req: AuthRequest, res: Response) => {
+  try {
+    const users = await User.find().select("name email role createdAt").sort({ createdAt: -1 });
+    return res.json(users);
+  } catch (error) {
+    return res.status(500).json({ message: "Server error fetching users", error });
   }
 });
 

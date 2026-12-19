@@ -342,17 +342,17 @@ const GuestPortal = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-white/5 bg-slate-900 sticky top-0 z-50">
+    <div className="min-h-screen bg-ivory text-ink">
+      <header className="border-b border-black/5 bg-white sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-            <Hotel className="h-7 w-7 text-amber-500" />
+            <Hotel className="h-7 w-7 text-hotel-gold-deep" />
             <span className="text-lg font-bold font-display gold-text">Guest Portal</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-400 hidden sm:inline">{user?.email}</span>
-            <Button variant="elegant" size="sm" onClick={handleSignOut} className="border-white/10 hover:border-amber-500/50">
-              <LogOut className="h-4 w-4 mr-2 text-amber-500" />
+            <span className="text-sm text-[#858585] hidden sm:inline">{user?.email}</span>
+            <Button variant="elegant" size="sm" onClick={handleSignOut} className="border-black/10 hover:border-champagne/50">
+              <LogOut className="h-4 w-4 mr-2 text-hotel-gold-deep" />
               Sign Out
             </Button>
           </div>
@@ -362,27 +362,27 @@ const GuestPortal = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-display font-semibold gold-text">Welcome back, {user?.name || "Guest"}!</h1>
-          <p className="text-slate-400 text-sm mt-1">Explore services and manage your luxury stay with us</p>
+          <p className="text-[#858585] text-sm mt-1">Explore services and manage your luxury stay with us</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {portalItems.map((item) => (
             <Card
               key={item.title}
-              className="cursor-pointer bg-slate-900 border-white/5 hover:border-amber-500/30 hover:shadow-lg transition-all duration-300 relative overflow-hidden"
+              className="cursor-pointer bg-white border-black/5 hover:border-champagne/40 hover:shadow-lg transition-all duration-300 relative overflow-hidden"
               onClick={item.action}
             >
               <CardHeader className="flex flex-row items-center gap-4">
-                <div className="p-3 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                <div className="p-3 rounded-xl bg-champagne/10 text-hotel-gold-deep border border-champagne/30">
                   <item.icon className="h-6 w-6" />
                 </div>
                 <div>
-                  <CardTitle className="text-lg text-slate-100">{item.title}</CardTitle>
-                  <CardDescription className="text-slate-400 text-xs mt-0.5">{item.desc}</CardDescription>
+                  <CardTitle className="text-lg text-ink">{item.title}</CardTitle>
+                  <CardDescription className="text-[#858585] text-xs mt-0.5">{item.desc}</CardDescription>
                 </div>
               </CardHeader>
               {item.title === "My Bookings" && bookings.length > 0 && (
-                <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[10px] font-bold">
+                <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-champagne/10 text-hotel-gold-deep border border-champagne/30 text-[10px] font-bold">
                   {bookings.length} Booking(s)
                 </div>
               )}
@@ -393,11 +393,11 @@ const GuestPortal = () => {
 
       {/* MY BOOKINGS LIST MODAL */}
       {showBookingsModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-strong rounded-3xl w-full max-w-2xl p-8 border border-white/15 relative max-h-[85vh] overflow-y-auto glow-gold">
+        <div className="fixed inset-0 bg-ink/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-strong rounded-3xl w-full max-w-2xl p-8 border border-black/10 relative max-h-[85vh] overflow-y-auto glow-gold">
             <button
               onClick={() => setShowBookingsModal(false)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-white/10 text-slate-400 hover:text-white transition"
+              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 text-[#858585] hover:text-ink transition"
             >
               <X className="h-5 w-5" />
             </button>
@@ -407,31 +407,31 @@ const GuestPortal = () => {
             </h3>
 
             {loadingBookings ? (
-              <div className="py-12 text-center text-slate-500">Loading bookings...</div>
+              <div className="py-12 text-center text-[#a8a29e]">Loading bookings...</div>
             ) : bookings.length > 0 ? (
               <div className="space-y-4">
                 {bookings.map((b) => (
-                  <div key={b._id} className="p-5 rounded-2xl bg-white/5 border border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                  <div key={b._id} className="p-5 rounded-2xl bg-black/[0.04] border border-black/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                      <h4 className="font-semibold text-slate-200 text-base">{b.room?.name || "Suite"}</h4>
-                      <p className="text-xs text-slate-400 mt-1 flex items-center gap-1.5 font-light">
-                        <Calendar className="h-3.5 w-3.5 text-amber-500" />
+                      <h4 className="font-semibold text-ink text-base">{b.room?.name || "Suite"}</h4>
+                      <p className="text-xs text-[#858585] mt-1 flex items-center gap-1.5 font-light">
+                        <Calendar className="h-3.5 w-3.5 text-hotel-gold-deep" />
                         {new Date(b.checkIn).toLocaleDateString()} to {new Date(b.checkOut).toLocaleDateString()}
                       </p>
-                      <p className="text-xs text-slate-400 mt-0.5 font-light">
+                      <p className="text-xs text-[#858585] mt-0.5 font-light">
                         {b.guests} Guests • {b.roomsCount || 1} Room(s)
                       </p>
                     </div>
 
-                    <div className="flex sm:flex-col items-end justify-between w-full sm:w-auto border-t sm:border-0 border-white/5 pt-3 sm:pt-0">
+                    <div className="flex sm:flex-col items-end justify-between w-full sm:w-auto border-t sm:border-0 border-black/5 pt-3 sm:pt-0">
                       <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                        b.status === "approved" ? "bg-green-500/10 text-green-400 border border-green-500/20" :
-                        b.status === "cancelled" ? "bg-red-500/10 text-red-400 border border-red-500/20" :
-                        "bg-amber-500/10 text-amber-400 border border-amber-500/20"
+                        b.status === "approved" ? "bg-green-600/10 text-green-700 border border-green-600/20" :
+                        b.status === "cancelled" ? "bg-red-600/10 text-red-600 border border-red-600/20" :
+                        "bg-champagne/10 text-hotel-warm border border-champagne/30"
                       }`}>
                         {b.status}
                       </span>
-                      <span className="text-lg font-semibold text-amber-500 sm:mt-2">
+                      <span className="text-lg font-semibold text-hotel-gold-deep sm:mt-2">
                         ${b.totalPrice}
                       </span>
                     </div>
@@ -439,7 +439,7 @@ const GuestPortal = () => {
                 ))}
               </div>
             ) : (
-              <div className="py-12 text-center text-slate-500 font-light">
+              <div className="py-12 text-center text-[#a8a29e] font-light">
                 You have no room bookings at this time. Go reserve a suite to get started!
               </div>
             )}
@@ -449,19 +449,19 @@ const GuestPortal = () => {
 
       {/* ROOM SERVICE MODAL */}
       {showRoomServiceModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-strong rounded-3xl w-full max-w-4xl p-8 border border-white/15 relative max-h-[85vh] overflow-y-auto glow-gold">
+        <div className="fixed inset-0 bg-ink/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-strong rounded-3xl w-full max-w-4xl p-8 border border-black/10 relative max-h-[85vh] overflow-y-auto glow-gold">
             <button
               onClick={() => setShowRoomServiceModal(false)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-white/10 text-slate-400 hover:text-white transition"
+              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 text-[#858585] hover:text-ink transition"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-white/5">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-black/5">
               <div>
                 <h3 className="text-2xl font-display font-semibold gold-text">In-Suite Dining</h3>
-                <p className="text-xs text-slate-400 mt-0.5 font-light">Gourmet room service crafted by culinary experts</p>
+                <p className="text-xs text-[#858585] mt-0.5 font-light">Gourmet room service crafted by culinary experts</p>
               </div>
               <div className="flex gap-2">
                 <Button
@@ -488,25 +488,25 @@ const GuestPortal = () => {
                 {/* Menu items */}
                 <div className="lg:col-span-2 space-y-4 max-h-[50vh] overflow-y-auto pr-2">
                   {roomServiceMenu.map((item) => (
-                    <div key={item.name} className="p-4 rounded-2xl bg-white/5 border border-white/5 flex gap-4 items-center justify-between">
+                    <div key={item.name} className="p-4 rounded-2xl bg-black/[0.04] border border-black/5 flex gap-4 items-center justify-between">
                       <div className="flex-1">
-                        <h4 className="font-semibold text-slate-200 text-sm">{item.name}</h4>
-                        <p className="text-slate-400 text-xs mt-1 font-light leading-relaxed">{item.desc}</p>
-                        <span className="text-amber-500 font-semibold text-sm mt-2 block">${item.price}</span>
+                        <h4 className="font-semibold text-ink text-sm">{item.name}</h4>
+                        <p className="text-[#858585] text-xs mt-1 font-light leading-relaxed">{item.desc}</p>
+                        <span className="text-hotel-gold-deep font-semibold text-sm mt-2 block">${item.price}</span>
                       </div>
                       <div className="flex items-center gap-2.5">
                         {(cart[item.name] || 0) > 0 ? (
                           <>
                             <button
                               onClick={() => updateCartQty(item.name, -1)}
-                              className="p-1 rounded bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10"
+                              className="p-1 rounded bg-black/[0.04] border border-black/10 text-ink/70 hover:bg-black/[0.06]"
                             >
                               <Minus className="h-3 w-3" />
                             </button>
                             <span className="text-sm font-semibold w-5 text-center">{cart[item.name]}</span>
                             <button
                               onClick={() => updateCartQty(item.name, 1)}
-                              className="p-1 rounded bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10"
+                              className="p-1 rounded bg-black/[0.04] border border-black/10 text-ink/70 hover:bg-black/[0.06]"
                             >
                               <Plus className="h-3 w-3" />
                             </button>
@@ -516,9 +516,9 @@ const GuestPortal = () => {
                             variant="elegant"
                             size="sm"
                             onClick={() => updateCartQty(item.name, 1)}
-                            className="text-xs h-8 border-white/5"
+                            className="text-xs h-8 border-black/5"
                           >
-                            <ShoppingCart className="h-3.5 w-3.5 mr-1 text-amber-500" />
+                            <ShoppingCart className="h-3.5 w-3.5 mr-1 text-hotel-gold-deep" />
                             Add
                           </Button>
                         )}
@@ -528,27 +528,27 @@ const GuestPortal = () => {
                 </div>
 
                 {/* Cart summary */}
-                <div className="p-5 rounded-2xl bg-white/5 border border-white/5 flex flex-col justify-between h-fit">
+                <div className="p-5 rounded-2xl bg-black/[0.04] border border-black/5 flex flex-col justify-between h-fit">
                   <div>
-                    <h4 className="font-display font-medium text-amber-500 uppercase tracking-wider text-xs border-b border-white/5 pb-2.5 mb-4">
+                    <h4 className="font-display font-medium text-hotel-gold-deep uppercase tracking-wider text-xs border-b border-black/5 pb-2.5 mb-4">
                       My Order Cart
                     </h4>
                     {Object.keys(cart).length === 0 ? (
-                      <p className="text-xs text-slate-500 py-6 text-center font-light">Your dining cart is empty.</p>
+                      <p className="text-xs text-[#a8a29e] py-6 text-center font-light">Your dining cart is empty.</p>
                     ) : (
                       <div className="space-y-3.5 mb-6">
                         {Object.entries(cart).map(([name, qty]) => {
                           const item = roomServiceMenu.find((m) => m.name === name)!;
                           return (
                             <div key={name} className="flex justify-between items-center text-xs">
-                              <span className="text-slate-300 font-light truncate max-w-[140px]">{name} <span className="text-slate-400 font-medium">x{qty}</span></span>
-                              <span className="font-semibold text-slate-100">${item.price * qty}</span>
+                              <span className="text-ink/70 font-light truncate max-w-[140px]">{name} <span className="text-[#858585] font-medium">x{qty}</span></span>
+                              <span className="font-semibold text-ink">${item.price * qty}</span>
                             </div>
                           );
                         })}
-                        <div className="border-t border-white/5 pt-3 flex justify-between items-center text-sm font-semibold">
+                        <div className="border-t border-black/5 pt-3 flex justify-between items-center text-sm font-semibold">
                           <span>Total Amount</span>
-                          <span className="text-amber-500">
+                          <span className="text-hotel-gold-deep">
                             ${Object.entries(cart).reduce((sum, [name, qty]) => sum + (roomServiceMenu.find(m => m.name === name)!.price * qty), 0)}
                           </span>
                         </div>
@@ -559,7 +559,7 @@ const GuestPortal = () => {
                   <Button
                     onClick={handlePlaceRoomServiceOrder}
                     disabled={Object.keys(cart).length === 0}
-                    className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold py-2.5 rounded-xl disabled:opacity-30 transition"
+                    className="w-full bg-champagne text-ink hover:bg-[#b08d55] font-semibold py-2.5 rounded-xl disabled:opacity-30 transition"
                   >
                     Place Suite Order
                   </Button>
@@ -569,32 +569,32 @@ const GuestPortal = () => {
               // Orders Tab
               <div className="space-y-4 max-h-[50vh] overflow-y-auto">
                 {loadingRoomService ? (
-                  <div className="py-12 text-center text-slate-500">Loading order history...</div>
+                  <div className="py-12 text-center text-[#a8a29e]">Loading order history...</div>
                 ) : roomServiceOrders.length > 0 ? (
                   roomServiceOrders.map((order) => (
-                    <div key={order._id} className="p-5 rounded-2xl bg-white/5 border border-white/5 flex justify-between items-center gap-4">
+                    <div key={order._id} className="p-5 rounded-2xl bg-black/[0.04] border border-black/5 flex justify-between items-center gap-4">
                       <div>
                         <div className="flex flex-wrap gap-1.5 mb-1.5">
                           {order.items.map((i: any, index: number) => (
-                            <span key={index} className="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/5 text-slate-300">
+                            <span key={index} className="text-[10px] px-2 py-0.5 rounded bg-black/[0.04] border border-black/5 text-ink/70">
                               {i.name} ({i.quantity})
                             </span>
                           ))}
                         </div>
-                        <span className="text-[10px] text-slate-400 font-light block">
+                        <span className="text-[10px] text-[#858585] font-light block">
                           Ordered on {new Date(order.createdAt).toLocaleString()}
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-amber-500 font-semibold block">${order.totalPrice}</span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-green-400 mt-1 block">
+                        <span className="text-hotel-gold-deep font-semibold block">${order.totalPrice}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-green-600 mt-1 block">
                           {order.status}
                         </span>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <div className="py-12 text-center text-slate-500 font-light">No in-suite dining records found.</div>
+                  <div className="py-12 text-center text-[#a8a29e] font-light">No in-suite dining records found.</div>
                 )}
               </div>
             )}
@@ -604,11 +604,11 @@ const GuestPortal = () => {
 
       {/* AMENITIES BOOKING MODAL */}
       {showAmenitiesModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-strong rounded-3xl w-full max-w-4xl p-8 border border-white/15 relative max-h-[85vh] overflow-y-auto glow-gold">
+        <div className="fixed inset-0 bg-ink/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-strong rounded-3xl w-full max-w-4xl p-8 border border-black/10 relative max-h-[85vh] overflow-y-auto glow-gold">
             <button
               onClick={() => setShowAmenitiesModal(false)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-white/10 text-slate-400 hover:text-white transition"
+              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 text-[#858585] hover:text-ink transition"
             >
               <X className="h-5 w-5" />
             </button>
@@ -622,13 +622,13 @@ const GuestPortal = () => {
               <div className="lg:col-span-3 space-y-6">
                 <form onSubmit={handleBookAmenity} className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-wider text-slate-400 font-medium block">
+                    <label className="text-xs uppercase tracking-wider text-[#858585] font-medium block">
                       Choose Experience
                     </label>
                     <select
                       value={selectedAmenityIndex}
                       onChange={(e) => setSelectedAmenityIndex(Number(e.target.value))}
-                      className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-200"
+                      className="w-full bg-sand border border-black/10 rounded-xl px-4 py-3 text-sm text-ink"
                     >
                       {amenitiesList.map((item, idx) => (
                         <option key={item.name} value={idx}>
@@ -640,7 +640,7 @@ const GuestPortal = () => {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-xs uppercase tracking-wider text-slate-400 font-medium block">
+                      <label className="text-xs uppercase tracking-wider text-[#858585] font-medium block">
                         Select Date
                       </label>
                       <input
@@ -648,17 +648,17 @@ const GuestPortal = () => {
                         required
                         value={bookingDate}
                         onChange={(e) => setBookingDate(e.target.value)}
-                        className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-200"
+                        className="w-full bg-sand border border-black/10 rounded-xl px-4 py-2.5 text-sm text-ink"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs uppercase tracking-wider text-slate-400 font-medium block">
+                      <label className="text-xs uppercase tracking-wider text-[#858585] font-medium block">
                         Select Time Slot
                       </label>
                       <select
                         value={bookingTimeSlot}
                         onChange={(e) => setBookingTimeSlot(e.target.value)}
-                        className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-200"
+                        className="w-full bg-sand border border-black/10 rounded-xl px-4 py-3 text-sm text-ink"
                       >
                         <option value="09:00 AM">09:00 AM</option>
                         <option value="11:00 AM">11:00 AM</option>
@@ -670,7 +670,7 @@ const GuestPortal = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-wider text-slate-400 font-medium block">
+                    <label className="text-xs uppercase tracking-wider text-[#858585] font-medium block">
                       Number of Guests
                     </label>
                     <input
@@ -680,20 +680,20 @@ const GuestPortal = () => {
                       required
                       value={bookingGuests}
                       onChange={(e) => setBookingGuests(parseInt(e.target.value) || 1)}
-                      className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-200"
+                      className="w-full bg-sand border border-black/10 rounded-xl px-4 py-2.5 text-sm text-ink"
                     />
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white/5 border border-white/5 flex justify-between items-center text-sm font-semibold">
-                    <span className="text-slate-400">Total Price</span>
-                    <span className="text-lg text-amber-500">
+                  <div className="p-4 rounded-xl bg-black/[0.04] border border-black/5 flex justify-between items-center text-sm font-semibold">
+                    <span className="text-[#858585]">Total Price</span>
+                    <span className="text-lg text-hotel-gold-deep">
                       {amenitiesList[selectedAmenityIndex].price > 0 ? `$${amenitiesList[selectedAmenityIndex].price}` : "Free"}
                     </span>
                   </div>
 
                   <Button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold py-3 rounded-xl transition shadow-lg"
+                    className="w-full bg-champagne text-ink hover:bg-[#b08d55] font-semibold py-3 rounded-xl transition shadow-lg"
                   >
                     Confirm Experience Booking
                   </Button>
@@ -702,39 +702,39 @@ const GuestPortal = () => {
 
               {/* Right Column: Descriptions & Booked list */}
               <div className="lg:col-span-2 space-y-6 flex flex-col justify-between">
-                <div className="p-5 rounded-2xl bg-white/5 border border-white/5">
-                  <h4 className="font-display font-medium text-amber-500 uppercase tracking-wider text-xs border-b border-white/5 pb-2.5 mb-3">
+                <div className="p-5 rounded-2xl bg-black/[0.04] border border-black/5">
+                  <h4 className="font-display font-medium text-hotel-gold-deep uppercase tracking-wider text-xs border-b border-black/5 pb-2.5 mb-3">
                     Experience Description
                   </h4>
-                  <p className="text-slate-200 text-sm font-semibold mb-1">
+                  <p className="text-ink text-sm font-semibold mb-1">
                     {amenitiesList[selectedAmenityIndex].name}
                   </p>
-                  <p className="text-slate-400 text-xs font-light leading-relaxed">
+                  <p className="text-[#858585] text-xs font-light leading-relaxed">
                     {amenitiesList[selectedAmenityIndex].desc}
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white/5 border border-white/5 flex-1 mt-4">
-                  <h4 className="font-display font-medium text-slate-400 uppercase tracking-wider text-xs border-b border-white/5 pb-2.5 mb-4">
+                <div className="p-5 rounded-2xl bg-black/[0.04] border border-black/5 flex-1 mt-4">
+                  <h4 className="font-display font-medium text-[#858585] uppercase tracking-wider text-xs border-b border-black/5 pb-2.5 mb-4">
                     My Bookings Log
                   </h4>
                   <div className="space-y-3.5 max-h-[22vh] overflow-y-auto pr-1">
                     {loadingAmenities ? (
-                      <p className="text-xs text-slate-500 text-center py-4">Loading...</p>
+                      <p className="text-xs text-[#a8a29e] text-center py-4">Loading...</p>
                     ) : amenityBookings.length > 0 ? (
                       amenityBookings.map((b) => (
-                        <div key={b._id} className="flex justify-between items-start text-xs border-b border-white/5 pb-2">
+                        <div key={b._id} className="flex justify-between items-start text-xs border-b border-black/5 pb-2">
                           <div>
-                            <span className="text-slate-200 font-medium block">{b.amenityName}</span>
-                            <span className="text-[10px] text-slate-400 font-light block">
+                            <span className="text-ink font-medium block">{b.amenityName}</span>
+                            <span className="text-[10px] text-[#858585] font-light block">
                               {new Date(b.bookingDate).toLocaleDateString()} • {b.timeSlot}
                             </span>
                           </div>
-                          <span className="font-semibold text-amber-500">{b.price > 0 ? `$${b.price}` : "Free"}</span>
+                          <span className="font-semibold text-hotel-gold-deep">{b.price > 0 ? `$${b.price}` : "Free"}</span>
                         </div>
                       ))
                     ) : (
-                      <p className="text-xs text-slate-500 text-center py-6 font-light">No experience bookings made yet.</p>
+                      <p className="text-xs text-[#a8a29e] text-center py-6 font-light">No experience bookings made yet.</p>
                     )}
                   </div>
                 </div>
@@ -746,34 +746,34 @@ const GuestPortal = () => {
 
       {/* LOCAL GUIDE MODAL */}
       {showGuideModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-strong rounded-3xl w-full max-w-3xl p-8 border border-white/15 relative max-h-[85vh] overflow-y-auto glow-gold">
+        <div className="fixed inset-0 bg-ink/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-strong rounded-3xl w-full max-w-3xl p-8 border border-black/10 relative max-h-[85vh] overflow-y-auto glow-gold">
             <button
               onClick={() => setShowGuideModal(false)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-white/10 text-slate-400 hover:text-white transition"
+              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 text-[#858585] hover:text-ink transition"
             >
               <X className="h-5 w-5" />
             </button>
 
             <h3 className="text-2xl font-display font-semibold mb-1 gold-text">Local Attractions</h3>
-            <p className="text-slate-400 text-xs font-light mb-6">Curated directory of fine dining, luxury experiences, and culture</p>
+            <p className="text-[#858585] text-xs font-light mb-6">Curated directory of fine dining, luxury experiences, and culture</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {guideItems.map((item) => (
-                <div key={item.name} className="p-5 rounded-2xl bg-white/5 border border-white/5 flex flex-col justify-between hover:border-amber-500/20 transition-all duration-300">
+                <div key={item.name} className="p-5 rounded-2xl bg-black/[0.04] border border-black/5 flex flex-col justify-between hover:border-champagne/30 transition-all duration-300">
                   <div>
                     <div className="flex justify-between items-start mb-2.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-500">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-champagne/10 border border-champagne/30 text-hotel-gold-deep">
                         {item.category}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-light">{item.dist} away</span>
+                      <span className="text-[10px] text-[#858585] font-light">{item.dist} away</span>
                     </div>
-                    <h4 className="font-semibold text-slate-200 text-sm mb-1">{item.name}</h4>
-                    <p className="text-slate-400 text-xs font-light leading-relaxed mb-4">{item.desc}</p>
+                    <h4 className="font-semibold text-ink text-sm mb-1">{item.name}</h4>
+                    <p className="text-[#858585] text-xs font-light leading-relaxed mb-4">{item.desc}</p>
                   </div>
-                  <div className="flex justify-between items-center pt-3 border-t border-white/5 text-xs">
-                    <span className="text-slate-400 flex items-center gap-1 font-light">
-                      Rating: <span className="font-semibold text-amber-500">{item.rating} ⭐</span>
+                  <div className="flex justify-between items-center pt-3 border-t border-black/5 text-xs">
+                    <span className="text-[#858585] flex items-center gap-1 font-light">
+                      Rating: <span className="font-semibold text-hotel-gold-deep">{item.rating} ⭐</span>
                     </span>
                   </div>
                 </div>
@@ -785,44 +785,44 @@ const GuestPortal = () => {
 
       {/* BILLING MODAL */}
       {showBillingModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-strong rounded-3xl w-full max-w-3xl p-8 border border-white/15 relative max-h-[85vh] overflow-y-auto glow-gold">
+        <div className="fixed inset-0 bg-ink/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-strong rounded-3xl w-full max-w-3xl p-8 border border-black/10 relative max-h-[85vh] overflow-y-auto glow-gold">
             <button
               onClick={() => setShowBillingModal(false)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-white/10 text-slate-400 hover:text-white transition"
+              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 text-[#858585] hover:text-ink transition"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex justify-between items-center mb-6 pb-4 border-b border-white/5">
+            <div className="flex justify-between items-center mb-6 pb-4 border-b border-black/5">
               <div>
                 <h3 className="text-2xl font-display font-semibold gold-text">Itemized Statement</h3>
-                <p className="text-xs text-slate-400 mt-0.5 font-light">Review placed in-suite charges and invoices</p>
+                <p className="text-xs text-[#858585] mt-0.5 font-light">Review placed in-suite charges and invoices</p>
               </div>
               <Button
                 variant="elegant"
                 size="sm"
                 onClick={() => window.print()}
-                className="border-white/10 hover:border-amber-500/50 text-xs"
+                className="border-black/10 hover:border-champagne/50 text-xs"
               >
-                <FileText className="h-3.5 w-3.5 mr-1.5 text-amber-500" />
+                <FileText className="h-3.5 w-3.5 mr-1.5 text-hotel-gold-deep" />
                 Print Statement
               </Button>
             </div>
 
             {loadingInvoice ? (
-              <div className="py-12 text-center text-slate-500">Loading invoice details...</div>
+              <div className="py-12 text-center text-[#a8a29e]">Loading invoice details...</div>
             ) : invoice ? (
               <div className="space-y-6">
                 {/* User Details */}
-                <div className="grid grid-cols-2 gap-4 text-xs p-4 rounded-xl bg-white/5 border border-white/5 font-light text-slate-400">
+                <div className="grid grid-cols-2 gap-4 text-xs p-4 rounded-xl bg-black/[0.04] border border-black/5 font-light text-[#858585]">
                   <div>
-                    <span className="block font-semibold text-slate-300">GUEST INVOICE</span>
-                    <span className="block mt-1 font-medium text-slate-200">{user?.name}</span>
+                    <span className="block font-semibold text-ink/70">GUEST INVOICE</span>
+                    <span className="block mt-1 font-medium text-ink">{user?.name}</span>
                     <span className="block">{user?.email}</span>
                   </div>
                   <div className="text-right">
-                    <span className="block font-semibold text-slate-300">GRAND HOTEL RESORT</span>
+                    <span className="block font-semibold text-ink/70">GRAND HOTEL RESORT</span>
                     <span className="block mt-1">100 Luxury Boulevard</span>
                     <span className="block">Napa Valley, CA</span>
                   </div>
@@ -832,7 +832,7 @@ const GuestPortal = () => {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-white/5 text-slate-400 font-semibold uppercase tracking-wider">
+                      <tr className="border-b border-black/5 text-[#858585] font-semibold uppercase tracking-wider">
                         <th className="py-3 px-2">Description</th>
                         <th className="py-3 px-2">Date</th>
                         <th className="py-3 px-2 text-right">Amount</th>
@@ -841,35 +841,35 @@ const GuestPortal = () => {
                     <tbody>
                       {/* Room Charges */}
                       {invoice.roomCharges.map((item: any, idx: number) => (
-                        <tr key={`room-${idx}`} className="border-b border-white/5 hover:bg-white/5">
+                        <tr key={`room-${idx}`} className="border-b border-black/5 hover:bg-black/[0.04]">
                           <td className="py-3 px-2 font-medium">{item.description}</td>
-                          <td className="py-3 px-2 font-light text-slate-400">{new Date(item.date).toLocaleDateString()}</td>
-                          <td className="py-3 px-2 text-right font-semibold text-slate-200">${item.amount}</td>
+                          <td className="py-3 px-2 font-light text-[#858585]">{new Date(item.date).toLocaleDateString()}</td>
+                          <td className="py-3 px-2 text-right font-semibold text-ink">${item.amount}</td>
                         </tr>
                       ))}
 
                       {/* Room Service Charges */}
                       {invoice.serviceCharges.map((item: any, idx: number) => (
-                        <tr key={`service-${idx}`} className="border-b border-white/5 hover:bg-white/5">
+                        <tr key={`service-${idx}`} className="border-b border-black/5 hover:bg-black/[0.04]">
                           <td className="py-3 px-2 font-medium">{item.description}</td>
-                          <td className="py-3 px-2 font-light text-slate-400">{new Date(item.date).toLocaleDateString()}</td>
-                          <td className="py-3 px-2 text-right font-semibold text-slate-200">${item.amount}</td>
+                          <td className="py-3 px-2 font-light text-[#858585]">{new Date(item.date).toLocaleDateString()}</td>
+                          <td className="py-3 px-2 text-right font-semibold text-ink">${item.amount}</td>
                         </tr>
                       ))}
 
                       {/* Amenity Charges */}
                       {invoice.amenityCharges.map((item: any, idx: number) => (
-                        <tr key={`amenity-${idx}`} className="border-b border-white/5 hover:bg-white/5">
+                        <tr key={`amenity-${idx}`} className="border-b border-black/5 hover:bg-black/[0.04]">
                           <td className="py-3 px-2 font-medium">{item.description}</td>
-                          <td className="py-3 px-2 font-light text-slate-400">{new Date(item.date).toLocaleDateString()}</td>
-                          <td className="py-3 px-2 text-right font-semibold text-slate-200">${item.amount}</td>
+                          <td className="py-3 px-2 font-light text-[#858585]">{new Date(item.date).toLocaleDateString()}</td>
+                          <td className="py-3 px-2 text-right font-semibold text-ink">${item.amount}</td>
                         </tr>
                       ))}
 
                       {/* Empty State */}
                       {invoice.roomCharges.length === 0 && invoice.serviceCharges.length === 0 && invoice.amenityCharges.length === 0 && (
                         <tr>
-                          <td colSpan={3} className="py-8 text-center text-slate-500 font-light">No billing history found.</td>
+                          <td colSpan={3} className="py-8 text-center text-[#a8a29e] font-light">No billing history found.</td>
                         </tr>
                       )}
                     </tbody>
@@ -877,23 +877,23 @@ const GuestPortal = () => {
                 </div>
 
                 {/* Subtotals & Grand Total */}
-                <div className="border-t border-white/10 pt-4 flex flex-col items-end text-xs space-y-1.5 pr-2">
+                <div className="border-t border-black/10 pt-4 flex flex-col items-end text-xs space-y-1.5 pr-2">
                   <div className="flex gap-12 justify-between w-64">
-                    <span className="text-slate-400 font-light">Subtotal:</span>
-                    <span className="font-semibold text-slate-200">${invoice.summary.subtotal}</span>
+                    <span className="text-[#858585] font-light">Subtotal:</span>
+                    <span className="font-semibold text-ink">${invoice.summary.subtotal}</span>
                   </div>
                   <div className="flex gap-12 justify-between w-64">
-                    <span className="text-slate-400 font-light">Luxury Service Tax (10%):</span>
-                    <span className="font-semibold text-slate-200">${invoice.summary.tax}</span>
+                    <span className="text-[#858585] font-light">Luxury Service Tax (10%):</span>
+                    <span className="font-semibold text-ink">${invoice.summary.tax}</span>
                   </div>
-                  <div className="flex gap-12 justify-between w-64 pt-2 border-t border-white/5 text-sm font-bold">
-                    <span className="text-amber-500">Total Balance Due:</span>
-                    <span className="text-amber-500">${invoice.summary.grandTotal}</span>
+                  <div className="flex gap-12 justify-between w-64 pt-2 border-t border-black/5 text-sm font-bold">
+                    <span className="text-hotel-gold-deep">Total Balance Due:</span>
+                    <span className="text-hotel-gold-deep">${invoice.summary.grandTotal}</span>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="py-12 text-center text-slate-500 font-light">Unable to load statement.</div>
+              <div className="py-12 text-center text-[#a8a29e] font-light">Unable to load statement.</div>
             )}
           </div>
         </div>
@@ -901,23 +901,23 @@ const GuestPortal = () => {
 
       {/* CONCIERGE CHAT MODAL */}
       {showChatModal && (
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-strong rounded-3xl w-full max-w-2xl p-6 md:p-8 border border-white/15 relative h-[78vh] flex flex-col justify-between glow-gold">
+        <div className="fixed inset-0 bg-ink/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="glass-strong rounded-3xl w-full max-w-2xl p-6 md:p-8 border border-black/10 relative h-[78vh] flex flex-col justify-between glow-gold">
             <button
               onClick={() => setShowChatModal(false)}
-              className="absolute top-6 right-6 p-2 rounded-full border border-white/10 text-slate-400 hover:text-white transition z-10"
+              className="absolute top-6 right-6 p-2 rounded-full border border-black/10 text-[#858585] hover:text-ink transition z-10"
             >
               <X className="h-5 w-5" />
             </button>
 
             {/* Chat Header */}
-            <div className="pb-4 border-b border-white/5 flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500">
+            <div className="pb-4 border-b border-black/5 flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-champagne/10 border border-champagne/30 text-hotel-gold-deep">
                 <MessageSquare className="h-5 w-5 animate-pulse" />
               </div>
               <div>
                 <h3 className="text-lg font-display font-semibold gold-text">Concierge Desk</h3>
-                <p className="text-[10px] text-slate-400 uppercase tracking-widest font-light flex items-center gap-1.5">
+                <p className="text-[10px] text-[#858585] uppercase tracking-widest font-light flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 bg-green-500 rounded-full inline-block" />
                   Instant Desk Assistant Online
                 </p>
@@ -927,7 +927,7 @@ const GuestPortal = () => {
             {/* Chat Body */}
             <div className="flex-1 overflow-y-auto my-4 space-y-4 pr-1">
               {loadingMessages ? (
-                <div className="py-12 text-center text-slate-500 text-xs">Loading chat logs...</div>
+                <div className="py-12 text-center text-[#a8a29e] text-xs">Loading chat logs...</div>
               ) : messages.length > 0 ? (
                 messages.map((m) => (
                   <div
@@ -939,19 +939,19 @@ const GuestPortal = () => {
                     <div
                       className={`p-3.5 rounded-2xl text-sm ${
                         m.sender === "guest"
-                          ? "bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 font-medium rounded-tr-none"
-                          : "bg-white/5 border border-white/5 text-slate-100 rounded-tl-none font-light"
+                          ? "bg-champagne text-ink font-medium rounded-tr-none"
+                          : "bg-black/[0.04] border border-black/5 text-ink rounded-tl-none font-light"
                       }`}
                     >
                       {m.text}
                     </div>
-                    <span className="text-[9px] text-slate-500 font-light mt-1 px-1">
+                    <span className="text-[9px] text-[#a8a29e] font-light mt-1 px-1">
                       {new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
                 ))
               ) : (
-                <div className="py-12 text-center text-slate-500 font-light text-xs">
+                <div className="py-12 text-center text-[#a8a29e] font-light text-xs">
                   Greeting from the concierge! Type a message below to start chatting.
                 </div>
               )}
@@ -959,29 +959,29 @@ const GuestPortal = () => {
               {/* Bot typing simulation */}
               {isTyping && (
                 <div className="flex flex-col items-start mr-auto max-w-[80%]">
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-slate-400 rounded-tl-none font-light flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce delay-75" />
-                    <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce delay-150" />
-                    <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce delay-300" />
+                  <div className="p-3 rounded-2xl bg-black/[0.04] border border-black/5 text-[#858585] rounded-tl-none font-light flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 bg-champagne rounded-full animate-bounce delay-75" />
+                    <span className="w-1.5 h-1.5 bg-champagne rounded-full animate-bounce delay-150" />
+                    <span className="w-1.5 h-1.5 bg-champagne rounded-full animate-bounce delay-300" />
                   </div>
                 </div>
               )}
             </div>
 
             {/* Chat Input */}
-            <form onSubmit={handleSendMessage} className="pt-3 border-t border-white/5 flex gap-3 items-center">
+            <form onSubmit={handleSendMessage} className="pt-3 border-t border-black/5 flex gap-3 items-center">
               <input
                 type="text"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 disabled={sendingMessage}
                 placeholder="Type your concierge request here..."
-                className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition duration-200"
+                className="flex-1 bg-black/[0.04] border border-black/10 rounded-xl px-4 py-3 text-sm text-ink placeholder-[#b5b0a6] focus:outline-none focus:border-champagne/60 focus:ring-1 focus:ring-champagne/40 transition duration-200"
               />
               <Button
                 type="submit"
                 disabled={sendingMessage || !newMessage.trim()}
-                className="p-3 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition duration-200 shrink-0"
+                className="p-3 bg-champagne hover:bg-[#b08d55] text-ink rounded-xl transition duration-200 shrink-0"
               >
                 <Send className="h-4.5 w-4.5" />
               </Button>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,83 +6,64 @@
 
 @layer base {
   :root {
-    /* Premium navy + gold palette */
-    --background: 220 30% 7%;
-    --foreground: 40 30% 96%;
+    /* GRAND HOTEL — ivory & ink editorial palette */
+    --background: 40 33% 96%;        /* #F8F6F1 */
+    --foreground: 0 0% 13%;          /* #222222 */
 
-    --card: 220 28% 10%;
-    --card-foreground: 40 30% 96%;
-
-    --popover: 220 28% 10%;
-    --popover-foreground: 40 30% 96%;
-
-    --primary: 43 74% 55%;
-    --primary-foreground: 220 35% 8%;
-
-    --secondary: 220 25% 14%;
-    --secondary-foreground: 40 30% 96%;
-
-    --muted: 220 20% 16%;
-    --muted-foreground: 40 10% 70%;
-
-    --accent: 43 80% 60%;
-    --accent-foreground: 220 35% 8%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 40 30% 96%;
-
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
-    --ring: 43 74% 55%;
-
-    /* Hotel tokens */
-    --hotel-luxury: 220 35% 12%;
-    --hotel-navy: 222 45% 11%;
-    --hotel-gold: 43 78% 55%;
-    --hotel-gold-glow: 45 90% 65%;
-    --hotel-warm: 28 80% 55%;
-    --hotel-cool: 215 50% 30%;
-
-    --gradient-luxury: linear-gradient(135deg, hsl(220 35% 8%), hsl(220 40% 14%));
-    --gradient-gold: linear-gradient(135deg, hsl(43 78% 55%), hsl(35 85% 50%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 40% 6% / 0.85) 0%, hsl(220 50% 12% / 0.55) 100%);
-    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(43 78% 55% / 0.18), transparent 60%);
-
-    --shadow-luxury: 0 30px 80px -20px hsl(0 0% 0% / 0.6);
-    --shadow-gold: 0 10px 40px -10px hsl(43 78% 55% / 0.5);
-    --shadow-elegant: 0 20px 50px -25px hsl(0 0% 0% / 0.7);
-    --shadow-glow: 0 0 30px hsl(43 78% 55% / 0.35);
-
-    --radius: 0.75rem;
-
-    --sidebar-background: 220 35% 8%;
-    --sidebar-foreground: 40 20% 85%;
-    --sidebar-primary: 43 78% 55%;
-    --sidebar-primary-foreground: 220 35% 8%;
-    --sidebar-accent: 220 30% 14%;
-    --sidebar-accent-foreground: 40 30% 96%;
-    --sidebar-border: 220 25% 18%;
-    --sidebar-ring: 43 78% 55%;
-  }
-
-  .light {
-    --background: 40 30% 98%;
-    --foreground: 220 35% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 220 35% 10%;
+    --card-foreground: 0 0% 13%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 220 35% 10%;
-    --primary: 220 45% 18%;
-    --primary-foreground: 40 30% 98%;
-    --secondary: 40 20% 94%;
-    --secondary-foreground: 220 35% 10%;
-    --muted: 40 20% 94%;
-    --muted-foreground: 220 10% 40%;
-    --accent: 43 78% 55%;
-    --accent-foreground: 220 35% 10%;
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 43 78% 55%;
+    --popover-foreground: 0 0% 13%;
+
+    --primary: 0 0% 9%;              /* #171717 */
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 40 25% 92%;
+    --secondary-foreground: 0 0% 13%;
+
+    --muted: 40 20% 93%;
+    --muted-foreground: 0 0% 52%;    /* #858585 */
+
+    --accent: 38 43% 60%;            /* #C5A46D champagne gold */
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 96%;
+
+    --border: 40 18% 88%;
+    --input: 40 18% 85%;
+    --ring: 38 43% 60%;
+
+    /* Hotel brand tokens */
+    --hotel-ink: 0 0% 9%;             /* #171717 */
+    --hotel-ivory: 40 33% 96%;        /* #F8F6F1 */
+    --hotel-gold: 38 43% 60%;         /* #C5A46D */
+    --hotel-gold-deep: 34 42% 42%;    /* legible gold for text on light bg */
+    --hotel-gold-glow: 40 50% 66%;
+    --hotel-warm: 30 45% 48%;         /* bronze */
+    --hotel-cool: 210 12% 42%;
+    --hotel-navy: 0 0% 9%;            /* kept for legacy class names = ink */
+    --hotel-luxury: 40 33% 96%;
+
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.55) 0%, hsl(0 0% 0% / 0.15) 45%, hsl(0 0% 0% / 0.65) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 43% 60%), hsl(30 45% 48%));
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(38 43% 60% / 0.12), transparent 60%);
+
+    --shadow-luxury: 0 30px 80px -20px hsl(0 0% 0% / 0.25);
+    --shadow-gold: 0 10px 40px -10px hsl(38 43% 60% / 0.4);
+    --shadow-elegant: 0 20px 50px -25px hsl(0 0% 0% / 0.35);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 38 43% 60%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 30% 96%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 38 43% 60%;
   }
 }
 
@@ -93,30 +74,39 @@
     @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Playfair Display', serif;
-    letter-spacing: -0.02em;
+  h1, h2, h3, h4, h5, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: hsl(var(--hotel-gold) / 0.35);
+    color: hsl(var(--hotel-ink));
   }
 }
 
 @layer utilities {
   .glass {
-    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+    @apply backdrop-blur-xl bg-white/70 border border-black/5;
   }
   .glass-strong {
-    @apply backdrop-blur-2xl bg-white/10 border border-white/15;
+    @apply backdrop-blur-2xl bg-white/85 border border-black/10;
+  }
+  .glass-dark {
+    @apply backdrop-blur-xl bg-white/10 border border-white/15;
   }
   .gold-text {
-    background: linear-gradient(135deg, hsl(45 95% 70%), hsl(38 80% 50%));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: hsl(var(--hotel-gold-deep));
   }
-  .glow-gold {
-    box-shadow: 0 0 40px hsl(43 78% 55% / 0.4);
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.35em] text-[hsl(var(--hotel-gold-deep))];
+  }
+  .hairline {
+    @apply border-black/10;
   }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
 @keyframes shimmer {
@@ -128,3 +118,12 @@
   50% { transform: translateY(-12px); }
 }
 .animate-float { animation: float-slow 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

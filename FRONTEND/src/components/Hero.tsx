@@ -1,104 +1,90 @@
 import { motion } from "framer-motion";
-import { ChevronDown, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ChevronDown } from "lucide-react";
 import { BookingBar } from "./BookingBar";
 import heroImage from "@/assets/hotel-hero.jpg";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export const Hero = () => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Parallax bg */}
+    <section className="relative min-h-screen flex flex-col justify-end overflow-hidden bg-ink">
+      {/* Cinematic backdrop */}
       <motion.div
-        initial={{ scale: 1.2 }}
+        initial={{ scale: 1.15 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 2.5, ease: "easeOut" }}
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
-      <div className="absolute inset-0 z-0" style={{ background: "var(--gradient-glow)" }} />
+        transition={{ duration: 2.4, ease: "easeOut" }}
+        className="absolute inset-0"
+      >
+        <img
+          src={heroImage}
+          alt="Grand Hotel grand lobby"
+          className="w-full h-full object-cover"
+          fetchPriority="high"
+        />
+      </motion.div>
+      <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
 
-      <div className="container mx-auto px-4 z-10 relative pt-24 pb-32">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-4xl mx-auto text-center"
-        >
+      <div className="container mx-auto px-4 relative z-10 pt-40 pb-10">
+        <div className="max-w-5xl">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease }}
+            className="flex items-center gap-4 mb-8"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[hsl(var(--hotel-gold))]" />
-            <span className="text-xs uppercase tracking-[0.2em] text-foreground/80">A Five-Star Sanctuary</span>
+            <span className="h-px w-12 bg-champagne" />
+            <span className="text-[11px] md:text-xs uppercase tracking-[0.4em] text-champagne font-medium">
+              Est. 1991 · A Five-Star Sanctuary
+            </span>
           </motion.div>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-6 leading-[1.05]">
+          <h1 className="text-ivory">
             <motion.span
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="block"
+              transition={{ duration: 1, delay: 0.35, ease }}
+              className="block text-5xl md:text-7xl lg:text-[5.25rem] font-display font-medium leading-[1.04]"
             >
-              Where Luxury
+              Experience Luxury
             </motion.span>
             <motion.span
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
-              className="block gold-text italic"
+              transition={{ duration: 1, delay: 0.5, ease }}
+              className="block text-5xl md:text-7xl lg:text-[5.25rem] font-display font-medium leading-[1.04] italic text-champagne"
             >
-              Meets Eternity
+              Beyond Expectations
             </motion.span>
           </h1>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 0.8 }}
-            className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto mb-10 font-light"
-          >
-            Experience timeless hospitality at GRANDHOTLE — a sanctuary of refined comfort, masterful service, and cinematic views from every suite.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.6 }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-16"
+            transition={{ duration: 0.9, delay: 0.7, ease }}
+            className="mt-7 max-w-xl text-ivory/75 text-base md:text-lg font-light leading-relaxed"
           >
-            <Button variant="luxury" size="xl" onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}>
-              Book Your Stay
-            </Button>
-            <Button variant="glass" size="xl" onClick={() => document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" })}>
-              Explore Rooms
-            </Button>
-          </motion.div>
-        </motion.div>
+            GRAND HOTEL — where cinematic views, masterful service, and quiet
+            grandeur converge into an unforgettable stay.
+          </motion.p>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.8 }}
-          id="booking"
+          transition={{ duration: 0.9, delay: 0.9, ease }}
+          className="mt-12 max-w-5xl"
         >
           <BookingBar />
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-foreground/60 hidden md:block"
+        transition={{ duration: 2.4, repeat: Infinity }}
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 text-ivory/50 hidden md:block"
+        aria-hidden
       >
-        <ChevronDown className="h-6 w-6" />
+        <ChevronDown className="h-5 w-5" />
       </motion.div>
     </section>
   );

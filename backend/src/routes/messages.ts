@@ -1,6 +1,6 @@
 import { Router, Response } from "express";
 import Message from "../models/Message";
-import { authenticate, AuthRequest } from "../middleware/auth";
+import { authenticate, requireRole, AuthRequest } from "../middleware/auth";
 
 const router = Router();
 
@@ -12,6 +12,19 @@ router.get("/", authenticate, async (req: AuthRequest, res: Response) => {
     return res.json(messages);
   } catch (error) {
     return res.status(500).json({ message: "Server error fetching messages", error });
+  }
+});
+
+// @route   GET /api/messages/all
+// @desc    Get all concierge messages across guests (Admin/Staff only)
+router.get("/all", authenticate, requireRole(["admin", "staff"]), async (_req: AuthRequest, res: Response) => {
+  try {
+    const messages = await Message.find()
+      .populate("user", "name email")
+      .sort({ createdAt: 1 });
+    return res.json(messages);
+  } catch (error) {
+    return res.status(500).json({ message: "Server error fetching all messages", error });
   }
 });
 
