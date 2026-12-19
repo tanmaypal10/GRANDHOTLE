@@ -8,6 +8,10 @@ import bookingsRoutes from "./routes/bookings";
 import testimonialsRoutes from "./routes/testimonials";
 import galleryRoutes from "./routes/gallery";
 import statsRoutes from "./routes/stats";
+import roomServiceRoutes from "./routes/roomService";
+import amenitiesRoutes from "./routes/amenities";
+import messagesRoutes from "./routes/messages";
+import billingRoutes from "./routes/billing";
 
 // Load Environment variables
 dotenv.config();
@@ -34,6 +38,10 @@ app.use("/api/bookings", bookingsRoutes);
 app.use("/api/testimonials", testimonialsRoutes);
 app.use("/api/gallery", galleryRoutes);
 app.use("/api/stats", statsRoutes);
+app.use("/api/room-service", roomServiceRoutes);
+app.use("/api/amenities", amenitiesRoutes);
+app.use("/api/messages", messagesRoutes);
+app.use("/api/billing", billingRoutes);
 
 // Health check route
 app.get("/", (_req, res) => {

@@ -83,5 +83,43 @@ export const api = {
   // Stats
   async getStats() {
     return request("/stats");
+  },
+
+  // Room Service
+  async getRoomServiceOrders() {
+    return request("/room-service/my");
+  },
+  async createRoomServiceOrder(items: { name: string; price: number; quantity: number }[]) {
+    return request("/room-service", {
+      method: "POST",
+      body: JSON.stringify({ items }),
+    });
+  },
+
+  // Amenities
+  async getAmenityBookings() {
+    return request("/amenities/my");
+  },
+  async bookAmenity(data: { amenityName: string; bookingDate: string; timeSlot: string; guests: number; price: number }) {
+    return request("/amenities/book", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+  },
+
+  // Concierge Chat
+  async getMessages() {
+    return request("/messages");
+  },
+  async sendMessage(text: string) {
+    return request("/messages", {
+      method: "POST",
+      body: JSON.stringify({ text }),
+    });
+  },
+
+  // Billing
+  async getInvoice() {
+    return request("/billing/my");
   }
 };

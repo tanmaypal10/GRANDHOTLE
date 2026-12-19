@@ -21,6 +21,12 @@ const StaffDashboard = () => {
   const [loadingMetrics, setLoadingMetrics] = useState(true);
 
   useEffect(() => {
+    if (!loading && (!user || user.role === "guest")) {
+      navigate("/auth");
+    }
+  }, [user, loading, navigate]);
+
+  useEffect(() => {
     if (user) {
       const fetchMetrics = async () => {
         try {
@@ -50,13 +56,8 @@ const StaffDashboard = () => {
     }
   }, [user]);
 
-  if (loading) {
+  if (loading || !user || user.role === "guest") {
     return <div className="min-h-screen flex items-center justify-center text-muted-foreground bg-slate-950">Loading...</div>;
-  }
-
-  if (!user || user.role === "guest") {
-    navigate("/auth");
-    return null;
   }
 
   const handleSignOut = async () => {

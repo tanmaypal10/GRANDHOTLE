@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../lib/api";
 import {
   Hotel, LogOut, BedDouble, CalendarCheck, Image, MessageSquare, BarChart3,
-  Plus, Edit2, Trash2, CheckCircle, XCircle, User, Star, Eye
+  Plus, Edit2, Trash2, CheckCircle, XCircle, User, Star
 } from "lucide-react";
 
 export const Dashboard: React.FC = () => {

@@ -6,8 +6,8 @@ interface AuthContextType {
   session: any | null;
   loading: boolean;
   userRole: string | null;
-  signInWithPassword: (email: string; password?: string) => Promise<any>;
-  signUp: (email: string; password?: string, name?: string, role?: string) => Promise<any>;
+  signInWithPassword: (email: string, password?: string) => Promise<any>;
+  signUp: (email: string, password?: string, name?: string, role?: string) => Promise<any>;
   signOut: () => Promise<void>;
 }
 
